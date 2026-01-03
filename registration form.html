@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title> registraton form</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <style>
+        html{
+            background-image: url(https://waitro.org/wp-content/uploads/ICT.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        body {
+            border: 2px solid rgba(0, 0, 0, 60%);
+            max-width: 450px;
+            width: 90%;
+            margin: 80px auto;
+            padding: 20px;
+            text-align: center;
+            background-color: rgba(0, 0, 0, 60%);
+            color: white;
+            border-radius: 10px;
+        }
+        form label{
+            font-family: Arial, Helvetica, sans-serif, Impact;
+            font-weight: bolder;
+            text-align: left;
+            font-size: large;
+            padding: 10px
+        }
+        form input[type="text"], input[type="email"], input[type="date"], input[type="tel"] {
+            width: 90%;
+            padding: 10px;
+            background-color: white;
+            border: 0px;
+            border-radius: 5px;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        form input[type="submit"], input[type="reset"] {
+            background-color: white;
+            font-size: medium;
+            width: 75%;
+            padding: 12px;
+            border: 0px;
+            border-radius: 5px;
+            font-family:ARIAL BLACK;
+            font-weight: bolder;
+            text-transform: uppercase;
+        }
+        div {
+            color: rgb(255, 83, 83);
+            height: 13px;
+        }
+    </style>
+    <body>
+        <h1> REGISTRATION FORM </h1>
+        <form action="project.php" method="post" onsubmit="return validate()" onreset="clearinputs()" autocomplete="off">
+            <table align="center" cellspacing="5">
+            <tr><td><label> First Name: </label></td><td><input type="text" name="firstName" id="firstName"><div id="firstNamee"></div></td></tr>
+            <tr><td><label> Last Name: </label></td><td><input type="text" name="lastName" id="lastName"><div id="lastNamee"></div></td></tr>
+            <tr><td><label> Date of Birth: </label></td><td><input type="date" name="dateOfBirth" id="dateOfBirth"><div id="dateOfBirthe"></div></td></tr>
+            <tr><td><label> Email ID: </label></td><td><input type="email" name="Email_ID" id="Email_ID"><div id="Email_IDs"></div></td></tr>
+            <tr><td><label> Mobile Number: </label></td><td><input type="tel" name="mobileNumber" id="mobileNumber" placeholder="03XXXXXXXXX" maxlength="11" minlength="11"><div id="mobileNumbers"></div></td></tr>
+            <tr><td><br><input type="submit"></td>
+            <td align="margin-left"><br><input type="reset"></td></tr>
+        </form>
+        <script>
+            function validate(){
+                let firstName = document.getElementById("firstName").value;
+                let lastName = document.getElementById("lastName").value;
+                let dateOfBirth = document.getElementById("dateOfBirth").value;
+                let email = document.getElementById("Email_ID").value;
+                let mobileNumber = document.getElementById("mobileNumber").value;
+                let valid = true;
+
+                if (firstName==="") {
+                    document.getElementById("firstNamee").innerHTML="*First name is required....!";
+                    valid = false;
+                }
+                else if (!/^[A-Za-z\s]+$/.test(firstName)) {
+                    document.getElementById("firstNamee").innerHTML="*Enter a valid First name....!";
+                    valid = false;
+                }
+                else {
+                    document.getElementById("firstNamee").innerHTML="";
+                }
+
+                if (lastName==="") {
+                    document.getElementById("lastNamee").innerHTML="*Last name is required....!";
+                    valid = false;
+                }
+                else if (!/^[A-Za-z\s]+$/.test(lastName)) {
+                    lastName = document.getElementById("lastNamee").innerHTML="*Enter a valid Last name....!";
+                    valid = false;
+                }
+                else {
+                    document.getElementById("lastNamee").innerHTML="";
+                }
+
+                if (dateOfBirth==="") {
+                    document.getElementById("dateOfBirthe").innerHTML="*Date of Birth is required....!";
+                    valid = false;
+                }
+                else {
+                    document.getElementById("dateOfBirthe").innerHTML="";
+                }
+
+                if (email==="") {
+                    document.getElementById("Email_IDs").innerHTML="*Email ID is required....!";
+                    valid = false;
+                }
+                else if (!email.includes(".") || !email.includes("@")) {
+                    email = document.getElementById("Email_IDs").innerHTML="*Email must contain a dot ( . ) and ( @ )";
+                    valid = false;
+                }
+                else {
+                    document.getElementById("Email_IDs").innerHTML="";
+                    }
+
+                if (mobileNumber==="") {
+                    document.getElementById("mobileNumbers").innerHTML="*Mobile Number is required....!";
+                    valid = false;
+                }
+                else if (!/^[0-9]+$/.test(mobileNumber)) {
+                    mobileNumber = document.getElementById("mobileNumbers").innerHTML="Enter a valid Mobile number....!";
+                    valid = false;
+                }
+                else if (mobileNumber.length !== 11){
+                    document.getElementById("mobileNumbers").innerHTML="*Mobile Number contains 11 digits....!";
+                    valid = false;
+                }
+                else {
+                    document.getElementById("mobileNumbers").innerHTML="";
+                }
+
+                return valid;
+            }
+            function clearinputs(){
+                document.getElementById("firstName").value="";
+                document.getElementById("lastName").value="";
+                document.getElementById("dateOfBirth").value="";
+                document.getElementById("Email_ID").value="";
+                document.getElementById("mobileNumber").value="";
+                clearerrors();
+            }
+            function clearerrors(){
+                document.getElementById("firstNamee").innerHTML="";
+                document.getElementById("lastNamee").innerHTML="";
+                document.getElementById("dateOfBirthe").innerHTML="";
+                document.getElementById("Email_IDs").innerHTML="";
+                document.getElementById("mobileNumbers").innerHTML="";
+            }
+        </script>
+    </body>
+</html>
